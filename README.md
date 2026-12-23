@@ -8,13 +8,18 @@ Taulukko on epävirallinen. Tiedot tulevat [Leijonien tulospalvelusta](https://t
 
 ## Miten se päivittyy
 
-GitHub Actions hakee ottelut noin 10 minuutin välein klo 7–24 ja julkaisee sivun GitHub Pagesiin
-(`.github/workflows/update.yml`). GitHub voi viivästyttää ajoja. Päivityksen voi käynnistää myös
-käsin Actions-välilehdeltä.
+Windowsin ajastettu tehtävä "Sarjataulukko" ajaa skriptin `publish.mjs` 10 minuutin välein klo 7–24.
+Se hakee ottelut tulospalvelusta ja julkaisee sivun GitHub Pagesiin haaraan `gh-pages`. Sivu
+päivittyy vain, kun kone on päällä, verkossa ja käyttäjä kirjautuneena.
+
+- Tehtävän lisäys: `powershell -ExecutionPolicy Bypass -File ajasta.ps1`
+- Tehtävän poisto: `Unregister-ScheduledTask -TaskName Sarjataulukko`
+- Julkaisu käsin: `npm run julkaise`
+- Julkaisut ja virheet näkyvät tiedostossa `publish.log`
 
 ## Omalla koneella
 
-Vaatii Node.js:n (versio 20 tai uudempi), ei muita asennuksia. Paikallinen palvelin hakee tulokset
+Vaatii Node.js:n (versio 20.11 tai uudempi), ei muita asennuksia. Paikallinen palvelin hakee tulokset
 minuutin välein.
 
     npm start        # avaa sitten http://localhost:4120
@@ -22,7 +27,7 @@ minuutin välein.
 
 - `source.mjs` hakee ottelut tulospalvelusta
 - `server.mjs` on paikallinen palvelin
-- `build.mjs` tekee julkaistavan sivun
+- `publish.mjs` julkaisee sivun, `needs-publish.mjs` päättää milloin
 - `public/standings.js` laskee taulukon (SJL:n kilpailusäännöt 2026–27, kohta 7.6)
 
 ## Toinen sarja
