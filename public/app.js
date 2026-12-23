@@ -91,6 +91,7 @@ function renderGames(id, games, emptyText) {
       g.status === "live" ? "Tulos ei ole vielä lopullinen"
       : id === "upcoming" ? g.rink
       : played ? null
+      : g.date >= isoDay.format(new Date(series.fetchedAt)) ? "Tulosta ei ole vielä haettu"
       : "Tulosta ei ole ilmoitettu";
     nodes.push(el("div", { className: "game" },
       side(g.home, played && g.homeGoals > g.awayGoals),
@@ -160,7 +161,7 @@ async function refresh() {
     const { fetchedAt, stale, ...content } = next;
     series = next;
     // Piirretään uudelleen vain, kun jokin on muuttunut.
-    const key = JSON.stringify(content) + isoDay.format(new Date());
+    const key = JSON.stringify(content) + isoDay.format(new Date()) + isoDay.format(new Date(fetchedAt));
     if (key !== rendered) {
       if (!series.teams.some((t) => t.id === team)) team = 0;
       render();
@@ -168,7 +169,7 @@ async function refresh() {
     }
     const time = timestamp(fetchedAt);
     if (stale) setStatus(`Tulospalveluun ei saada yhteyttä. Viimeisin haku ${time}.`, true);
-    else setStatus(`Tulokset haettu ${time}. Sivu päivittyy itsestään.`);
+    else setStatus(`Tulokset haettu ${time}. ${next.updates ?? "Sivu päivittyy itsestään."}`);
   } catch (err) {
     console.error(err);
     setStatus(series

@@ -1,5 +1,6 @@
 ﻿# Lisää Windowsiin ajastetun tehtävän, joka julkaisee sarjataulukon
-# 10 minuutin välein klo 7-24, kun olet kirjautuneena koneelle.
+# pelipäivää seuraavana aamuna klo 8. Jos kone on silloin kiinni tai levossa,
+# tehtävä ajetaan, kun kone on taas käytössä ja olet kirjautuneena.
 # Poisto: Unregister-ScheduledTask -TaskName Sarjataulukko
 $ErrorActionPreference = 'Stop'
 $node = (Get-Command node.exe).Source
@@ -8,14 +9,12 @@ $node = (Get-Command node.exe).Source
 $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\conhost.exe" `
     -Argument "--headless `"$node`" `"$PSScriptRoot\publish.mjs`"" -WorkingDirectory $PSScriptRoot
 
-$trigger = New-ScheduledTaskTrigger -Daily -At '07:04'
-$trigger.Repetition = (New-ScheduledTaskTrigger -Once -At '07:04' `
-    -RepetitionInterval (New-TimeSpan -Minutes 10) `
-    -RepetitionDuration (New-TimeSpan -Hours 16 -Minutes 55)).Repetition
+# Tehtävä käynnistyy joka aamu, mutta skripti hakee tulokset vain pelipäivän jälkeen.
+$trigger = New-ScheduledTaskTrigger -Daily -At '08:00'
 
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
-    -ExecutionTimeLimit (New-TimeSpan -Minutes 5) -MultipleInstances IgnoreNew
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 15) -MultipleInstances IgnoreNew
 
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited

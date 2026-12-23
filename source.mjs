@@ -18,7 +18,9 @@ async function getJson(path, params) {
     headers: { accept: "application/json" },
     signal: AbortSignal.timeout(15_000),
   });
-  if (!res.ok) throw new Error(`Tulospalvelu vastasi ${res.status} (${path})`);
+  if (!res.ok) {
+    throw Object.assign(new Error(`Tulospalvelu vastasi ${res.status} (${path})`), { status: res.status });
+  }
   return res.json();
 }
 

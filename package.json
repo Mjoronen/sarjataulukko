@@ -5,7 +5,7 @@
   "engines": { "node": ">=20.11" },
   "scripts": {
     "start": "node server.mjs",
-    "julkaise": "node publish.mjs",
+    "julkaise": "node publish.mjs --nyt",
     "test": "node --test"
   }
 }

@@ -8,9 +8,10 @@ Taulukko on epävirallinen. Tiedot tulevat [Leijonien tulospalvelusta](https://t
 
 ## Miten se päivittyy
 
-Windowsin ajastettu tehtävä "Sarjataulukko" ajaa skriptin `publish.mjs` 10 minuutin välein klo 7–24.
-Se hakee ottelut tulospalvelusta ja julkaisee sivun GitHub Pagesiin haaraan `gh-pages`. Sivu
-päivittyy vain, kun kone on päällä, verkossa ja käyttäjä kirjautuneena.
+Windowsin ajastettu tehtävä "Sarjataulukko" ajaa skriptin `publish.mjs` joka aamu klo 8. Jos edellisen
+haun jälkeen on ollut pelipäivä, skripti hakee ottelut tulospalvelusta ja julkaisee sivun GitHub
+Pagesiin haaraan `gh-pages`. Muina päivinä se ei tee mitään. Jos kone on aamulla kiinni tai levossa,
+päivitys tehdään, kun kone on taas käytössä.
 
 - Tehtävän lisäys: `powershell -ExecutionPolicy Bypass -File ajasta.ps1`
 - Tehtävän poisto: `Unregister-ScheduledTask -TaskName Sarjataulukko`
@@ -27,7 +28,7 @@ minuutin välein.
 
 - `source.mjs` hakee ottelut tulospalvelusta
 - `server.mjs` on paikallinen palvelin
-- `publish.mjs` julkaisee sivun, `needs-publish.mjs` päättää milloin
+- `publish.mjs` julkaisee sivun, `update-due.mjs` päättää milloin
 - `public/standings.js` laskee taulukon (SJL:n kilpailusäännöt 2026–27, kohta 7.6)
 
 ## Toinen sarja
