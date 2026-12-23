@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sarjataulukko</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='19' rx='14' ry='7' fill='%230f1d2b'/><ellipse cx='16' cy='14' rx='14' ry='7' fill='%23304a63'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <svg class="rink" viewBox="0 0 420 160" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path class="blue far" d="M60 0V160"/>
+      <path class="blue" d="M360 0V160"/>
+      <path class="red" d="M210 0V160"/>
+      <path class="red dash" d="M210 0V160"/>
+      <circle class="blue thin" cx="210" cy="80" r="52"/>
+      <circle class="spot" cx="210" cy="80" r="5"/>
+    </svg>
+    <div class="wrap">
+      <h1 id="title">Sarjataulukko</h1>
+      <p id="division"></p>
+      <p id="status" role="status">Haetaan tuloksia…</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="content" hidden>
+    <section aria-label="Sarjataulukko">
+      <table id="standings">
+        <thead>
+          <tr>
+            <th scope="col" class="rank"><abbr title="Sijoitus">#</abbr></th>
+            <th scope="col" class="team">Joukkue</th>
+            <th scope="col"><abbr title="Ottelut">O</abbr></th>
+            <th scope="col"><abbr title="Voitot">V</abbr></th>
+            <th scope="col"><abbr title="Tasapelit">T</abbr></th>
+            <th scope="col"><abbr title="Häviöt">H</abbr></th>
+            <th scope="col" class="wide">Maalit</th>
+            <th scope="col"><abbr title="Maaliero">ME</abbr></th>
+            <th scope="col" class="points"><abbr title="Pisteet">P</abbr></th>
+            <th scope="col" class="wide"><abbr title="Pisteet ottelua kohti">P/O</abbr></th>
+            <th scope="col" class="wide form"><abbr title="Viisi viimeistä ottelua, uusin oikealla">Viimeiset 5</abbr></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="note">
+        Voitosta 2 pistettä, tasapelistä 1. Tasapisteissä ratkaisevat maaliero, tehdyt maalit ja keskinäiset ottelut.
+        Taulukko on epävirallinen: se lasketaan <a id="source">Leijonien tulospalvelun</a> otteluista,
+        koska liitto ei julkaise tästä sarjasta omaa taulukkoa.
+      </p>
+    </section>
+
+    <section aria-labelledby="games-title">
+      <div class="games-head">
+        <h2 id="games-title">Ottelut</h2>
+        <label>Joukkue <select id="team"></select></label>
+      </div>
+      <p id="summary" hidden></p>
+      <div class="columns">
+        <div>
+          <h3>Tulokset</h3>
+          <div id="results"></div>
+        </div>
+        <div>
+          <h3>Tulossa</h3>
+          <div id="upcoming"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
